@@ -102,3 +102,17 @@ A produção mudou antes do Bicep, pelo caminho do blue/green feito à mão: `az
 `rb4bdc81-min1` (a mesma imagem), o label `green` e 100% do tráfego na revisão nova, e a antiga desativada, a api antes do site. Com o mínimo 1,
 uma revisão ativa sem tráfego custa o mesmo que a que serve: depois de uma execução da infra que crie revisão, desative a que ficou com 0%
 (`docs/INFRA.md`, 7.3); o `cleanup` do deploy já faz isso a cada deploy.
+
+## Nota de 23/11/2026: o custo medido
+
+De 16 a 22/11/2026 a assinatura gastou uns R$ 11 por dia, o triplo do previsto na nota acima, e nesse ritmo o crédito acabaria por volta de
+01/01/2027. O site sempre ligado custou o previsto: uns R$ 10 por semana em cada app, na taxa de ociosa. O caro foi o `ca-worker-data`, com R$ 52
+dos R$ 81 da semana. Ele fica com uma réplica umas 9 a 10 horas por dia, na taxa de ativo, e isso cabia na cota grátis do mês do Container Apps
+(180 mil vCPU-segundos e 360 mil GiB-segundos) até a api e o site ficarem sempre ligados, quando a cota acabou em poucos dias. Sem eles ela
+acabaria do mesmo jeito, perto do dia 10 de cada mês: só o worker gasta uns 18 mil vCPU-segundos por dia. Umas 4 dessas horas eram a espera de
+5 minutos do KEDA antes de desligar, depois de cada uma das 48 buscas de notícias do dia (`sched-news`, `*/30`).
+
+Por decisão do Artur, a espera do worker passou para 60 s (`cooldownPeriod`). A busca de hora em hora, que cortaria metade das acordadas, ficou
+de fora: o InfoMoney mostra só os 10 itens mais recentes, e em 19 das 145 horas de 17 a 23/11/2026 ele publicou mais de 10 (até 18), que uma
+busca por hora perderia. O orçamento (`budget-alvesting`) passou de 100 para 540 na moeda da assinatura, o real: com 100, o aviso de 100% chegava
+com uns 19% do crédito gasto. A produção mudou antes do Bicep, pela API do Container Apps (o `template.scale` do worker) e do Cost Management.

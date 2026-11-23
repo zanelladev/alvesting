@@ -1098,6 +1098,8 @@ for (const profile of PROFILES) {
       assert.equal(worker.properties.configuration.ingress, undefined, 'worker sem ingress');
       assert.equal(worker.properties.template.scale.minReplicas, 0);
       assert.equal(worker.properties.template.scale.maxReplicas, 3);
+      // 60 s, não os 300 do padrão: o custo das acordadas das notícias (ADR 0039, nota de 23/11/2026)
+      assert.equal(worker.properties.template.scale.cooldownPeriod, 60, 'espera antes de desligar');
       const rules = worker.properties.template.scale.rules;
       assert.deepEqual(rules.map((r) => queueOfRule(r.custom)).sort(), [...WORKER_QUEUES].sort());
       // O KEDA procura as filas no namespace da regra: um nome que não é o do Service Bus criado aqui deixa o

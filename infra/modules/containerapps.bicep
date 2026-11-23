@@ -418,6 +418,11 @@ resource worker 'Microsoft.App/containerApps@2025-01-01' = {
       scale: {
         minReplicas: 0
         maxReplicas: 3
+        // 60 s parado antes de desligar, e não os 300 s do padrão (ADR 0039, nota de 23/11/2026): o worker acorda 48 vezes por dia só
+        // para as notícias, e os 5 minutos depois de cada acordada davam umas 4 das 9 a 10 horas diárias de réplica, cobradas quando a
+        // cota grátis do mês acaba. A mensagem em processamento segura a réplica do mesmo jeito: o KEDA só conta a espera com a fila
+        // vazia, e a mensagem travada ainda é ativa.
+        cooldownPeriod: 60
         rules: [
           for queue in workerQueues: {
             name: 'sb-${queue}'

@@ -1,8 +1,9 @@
 // Produção (rg-alvesting-prod, Chile Central, ADR 0040). Nomes exatos do §5.3 do plano. Uma linha por parâmetro:
 // o infra/tests/check.mjs troca algumas delas para testar os dois perfis.
 //
-// Econômico (ADR 0039, 06/11/2026): sem Front Door e sem ACR, uns US$ 5 a 10 por mês, o que cabe nos US$ 100 do Azure for Students até
-// depois do Demo Day; o padrão (Front Door, US$ 72 a 83) acabaria com o crédito em umas 5 semanas. O site repassa /api/* à api interna.
+// Econômico (ADR 0039, 06/11/2026): sem Front Door e sem ACR, uns US$ 5 a 10 por mês na estimativa, o que cabe nos US$ 100 do Azure for
+// Students até depois do Demo Day (o gasto medido, maior, está na nota de 23/11/2026 do ADR); o padrão (Front Door, US$ 72 a 83) acabaria
+// com o crédito em umas 5 semanas. O site repassa /api/* à api interna.
 // Para voltar ao padrão (com crédito): profile = 'padrao' na linha abaixo, e a ordem de docs/INFRA.md, 8.1 (as imagens no ACR antes, o deploy
 // com writeDerivedSecrets=true para nascer o front-door-id, e a variável ALVESTING_PROFILE apagada do repositório, docs/DEPLOY.md, seção 3).
 //
@@ -21,7 +22,8 @@ param deployBudget = false
 param purgeProtection = true
 param softDeleteRetentionDays = 90
 param ghcrOwner = 'zanelladev'
-param budgetAmount = 100
+// Na moeda da assinatura, o real: R$ 540 são os US$ 100 do crédito no câmbio da fatura (ADR 0039, nota de 23/11/2026).
+param budgetAmount = 540
 param budgetStartDate = '2026-11-01'
 param enableOpenAI = false
 param customDomain = ''

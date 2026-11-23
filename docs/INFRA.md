@@ -148,7 +148,7 @@ a acrescentar nesse mesmo argumento.
 | `postgresApiPassword` | `ALVESTING_PG_API_PASSWORD` | Senha do login de menor privilégio da api no Postgres (`alvesting_api`, ADR 0028), **pelo menos 32 caracteres**. Do ambiente, nunca de arquivo. Vai para o segredo `database-url-api`; quem a aplica no banco é o `db:roles` do `job-migrate` (seção 2.2). Gere com `openssl rand -base64 48 \| tr -d '/+=' \| cut -c1-40` |
 | `adminPrincipalId` | `ALVESTING_ADMIN_PRINCIPAL_ID` | Quem semeia segredos: recebe Key Vault Secrets Officer. Vazio = não atribui |
 | `budgetAlertEmail` | `ALVESTING_BUDGET_EMAIL` | E-mail do orçamento (50, 80 e 100%) e dos alertas de operação (grupo de ações `ag-alvesting`, seção 5) |
-| `budgetAmount` | 100 (prod), 20 (dev) | Orçamento anual (o crédito de estudante vale 12 meses), na moeda da assinatura |
+| `budgetAmount` | 540 (prod), 20 (dev) | Orçamento anual (o crédito de estudante vale 12 meses), na moeda da assinatura: na da produção, o real, R$ 540 são os US$ 100 do crédito (ADR 0039, nota de 23/11/2026) |
 | `budgetStartDate` | `2026-11-01` | Primeiro dia de um mês; só vale com `deployBudget`. **Fixo**: um valor calculado quebraria o what-if. A Azure aceita o mês corrente (data passada dentro do mês) ou um dos 12 meses seguintes; fora disso, passe o primeiro dia do mês corrente na linha de comando |
 | `enableOpenAI` | `false` | Liga o Azure OpenAI (seção 8.3) |
 | `openaiModelName`, `openaiModelVersion`, `openaiCapacity` | `gpt-4.1-mini`, `2025-04-14`, 10 | Modelo do chat. **Confirme o catálogo e a cota antes de ligar** |
@@ -227,7 +227,8 @@ comando (seção 6). O `check.mjs` prova que a rotina é o primeiro deploy menos
 - **`ca-worker-data`:** sem ingress, 0 a 3 réplicas, **uma regra KEDA `azure-servicebus` por fila** (`market`, `news`,
   `briefing`, `settlement`, `maintenance`), com `messageCount: 5` por réplica, autenticada pela **identidade do KEDA**
   (`id-alvesting-scale`, campo `identity` da regra, sem `auth` e sem segredo) e apontando para o namespace do Service Bus
-  (`namespace`, que o `check.mjs` compara com o namespace criado). A primeira mensagem já acorda o worker. Ao parar (SIGTERM),
+  (`namespace`, que o `check.mjs` compara com o namespace criado). A primeira mensagem já acorda o worker, e com a fila vazia ele
+  desliga depois de 60 s (`cooldownPeriod`; o padrão é 300 s, e o custo da espera está no ADR 0039, nota de 23/11/2026). Ao parar (SIGTERM),
   o worker espera os handlers em curso até 270 s antes de fechar os receivers (o `eod` com a brapi leva até 4 min), então o
   template define `terminationGracePeriodSeconds: 300`; o padrão da plataforma é 30 s e o SIGKILL chegaria no meio do `eod`
   (páginas da Microsoft Learn conferidas em 01/11/2026, sem copiar nada: "Application lifecycle management in Azure Container

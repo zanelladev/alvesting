@@ -1,6 +1,7 @@
 // Orçamento anual do resource group com alertas de 50, 80 e 100% do gasto real (§5.9 e §5.12).
-// Anual porque o crédito do Azure for Students (US$ 100) vale 12 meses: no econômico, um orçamento mensal de US$ 100 nunca
-// avisaria que o crédito está acabando (07/11/2026). O alerta de 80% é o aviso para cortar o gasto.
+// Anual porque o crédito do Azure for Students (US$ 100) vale 12 meses: no econômico, um orçamento mensal nunca avisaria que o crédito
+// está acabando (07/11/2026). O valor é na moeda da assinatura, o real (ADR 0039, nota de 23/11/2026). O alerta de 80% é o aviso para
+// cortar o gasto.
 // Só o primeiro deploy cria o orçamento (deployBudget no main.bicep): a Azure só aceita um startDate dentro do
 // mês corrente ou até 12 meses à frente, então regravá-lo em outro mês, com a data antiga, seria recusado.
 param amount int
