@@ -61,11 +61,18 @@ export class BcbFetcher {
       fetchFn: this.fetchFn,
     });
     if (outcome.status === 'not_found' && isNoValuesResponse(outcome.body)) return []; // janela sem valor novo
-    if (outcome.status !== 'ok') {
-      throw new Error(
-        `SGS ${series.code}: ${outcome.status === 'not_found' ? '404' : '304 sem pedido condicional'}`,
+    // O SGS responde 304 a pedidos sem cabeçalho condicional em rajadas (de 17 a 22/11/2026, quase todos os de 21/11; numa execução
+    // avulsa na Azure em 23/11, 18 de 18 voltaram normais, com e sem cache-control). O 304 não diz nada da janela: nada novo nesta
+    // busca, e a seguinte, 30 minutos depois, pede a mesma. O CDI que nunca chegar não passa calado: a liquidação para com
+    // MissingCdiError (docs/DADOS.md, seção 15).
+    if (outcome.status === 'not_modified') {
+      this.logger.warn(
+        { series: series.id },
+        'SGS respondeu 304 sem pedido condicional: nada novo nesta busca',
       );
+      return [];
     }
+    if (outcome.status !== 'ok') throw new Error(`SGS ${series.code}: 404`);
     let body: unknown;
     try {
       body = JSON.parse(outcome.body.toString('utf8'));

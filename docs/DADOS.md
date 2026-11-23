@@ -871,6 +871,11 @@ minutos. O SGS tem manias que só apareceram na chamada de verdade (01/11/2026),
   que parou aí antes de abrir qualquer ciclo). Por isso, só nas séries marcadas `monthly` em `MACRO_SERIES`, a janela aceita
   começa no dia 1 do mês; o fim continua estrito. Sem isso, a primeira carga do IPCA (400 dias para trás) falhava em todo
   dia que não fosse dia 1, também em produção. A carga do dev de 01/11 passou porque veio antes da trava da janela;
+- **HTTP 304 sem pedido condicional**, em rajadas: em produção, de 17 a 22/11/2026, quase todos os pedidos de 21/11 (um
+  sábado) e poucos nos outros dias; em 23/11, uma execução avulsa na Azure fez 18 pedidos, com e sem `cache-control:
+  no-cache`, e todos voltaram 200 ou o 404 de cima. O 304 não diz nada da janela, então é "nada novo nesta busca", com um
+  aviso no log, e a busca seguinte, 30 minutos depois, pede a mesma janela. Até 23/11/2026 ele derrubava a série e a busca, e
+  47 mensagens foram para a DLQ da `news`. O CDI que nunca chegar continua à vista: a liquidação para com `MissingCdiError`;
 - uma série que falha não impede as outras de gravar; a busca falha no fim, dizendo quais, e a fila repete.
 
 **No banco de dev (01/11/2026):** CDI 273 pontos (29/09/2025 a 29/10/2026), meta Selic 401 (até 01/11/2026), IPCA mensal 13

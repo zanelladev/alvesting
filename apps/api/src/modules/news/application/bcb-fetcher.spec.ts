@@ -200,6 +200,16 @@ describe('BcbFetcher', () => {
     expect(db.saved.get('cdi_daily_pct')).toEqual([]);
   });
 
+  it('o 304 sem pedido condicional (as rajadas do SGS de 17 a 22/11/2026) é nada novo nesta busca, não falha', async () => {
+    const bcb = sgs({ 433: new Response(null, { status: 304 }) });
+    const db = memory({ ipca_month_pct: '2026-10-01' });
+    const result = await new BcbFetcher(db.repo, bcb.fetchFn).run(NOW);
+    expect(result.ipca_month_pct).toBe(0);
+    expect(db.saved.get('ipca_month_pct')).toEqual([]);
+    // as outras séries seguem gravando
+    expect(db.saved.get('cdi_daily_pct')?.length).toBeGreaterThan(0);
+  });
+
   it('o 400 do SGS (janela torta) também é falha', async () => {
     const bcb = sgs({
       12: new Response('{"erro":"DataFinal deve ser maior que dataInicial."}', { status: 400 }),
