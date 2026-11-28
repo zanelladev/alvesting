@@ -1,6 +1,7 @@
 import type { BarRow } from '../../briefing/domain/briefing.js';
 import { canonicalBytes, sha256Hex } from '../../briefing/domain/canonical-json.js';
 import type { IsoDate } from '../../market-data/domain/dates.js';
+import { compare } from '../../../common/compare.js';
 
 // A parte própria de cada competidor (plano 10): o que o briefing, igual para todos, não leva. Caixa, posições com
 // quantidade e preço médio, e as barras dos 30 pregões dessas ações. Mesma serialização canônica do briefing (só inteiros):
@@ -23,8 +24,6 @@ export const initialPortfolio = (capitalCents: number): Portfolio => ({
   cashCents: BigInt(capitalCents),
   positions: [],
 });
-
-const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 export function buildOwnPart(input: {
   date: IsoDate;

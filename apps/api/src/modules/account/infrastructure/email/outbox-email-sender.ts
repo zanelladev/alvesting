@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { newId } from '../../../../common/id.js';
 import type { EmailMessage, EmailSender } from './email-sender.js';
+import { compare } from '../../../../common/compare.js';
 
 // O remetente falso (dev e teste): grava cada mensagem num arquivo JSON da pasta EMAIL_OUTBOX_DIR, para o teste ler o link. Nada sai
 // da máquina. O nome é um ULID (ordem de envio, e nada do que o destinatário digitou); a gravação é num arquivo temporário e um
@@ -25,7 +26,7 @@ export class OutboxEmailSender implements EmailSender {
 export async function readOutbox(dir: string): Promise<OutboxMessage[]> {
   let files: string[];
   try {
-    files = (await readdir(dir)).filter((file) => file.endsWith('.json')).sort();
+    files = (await readdir(dir)).filter((file) => file.endsWith('.json')).sort(compare);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
     throw error;

@@ -26,7 +26,7 @@ export const MAX_OUTPUT_TOKENS = 16_000;
 
 const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 // O fake nunca abre conexão (o fetch dele responde antes); o endereço só precisa ser uma URL.
-const FAKE_BASE_URL = 'http://fake-llm.invalid/v1';
+const FAKE_BASE_URL = 'https://fake-llm.invalid/v1';
 const AZURE_SCOPE = 'https://cognitiveservices.azure.com/.default';
 // ponytail: API datada do Azure OpenAI. Desde 08/2025 a Microsoft recomenda a API v1 (sem api-version, escopo
 // https://ai.azure.com/.default); trocar quando a datada for aposentada. Não verificado contra a Azure (docs/ARENA.md).

@@ -1,3 +1,5 @@
+import { compare } from '../../common/compare.js';
+
 // A classificação, escrita à mão, de TODA tabela do banco (o schema.prisma): (1) o que o login da api pode fazer nela e (2) se ela guarda
 // dado pessoal. É a fonte única das duas decisões:
 //
@@ -227,7 +229,7 @@ export const POLICY_TABLES: readonly string[] = Object.keys(TABLE_POLICY);
 
 // As tabelas cujo dado o dump do backup-verify não leva (só o esquema), em ordem estável.
 export const personalTables = (): string[] =>
-  POLICY_TABLES.filter((table) => TABLE_POLICY[table]!.personal).sort();
+  POLICY_TABLES.filter((table) => TABLE_POLICY[table]!.personal).sort(compare);
 
 // O que a matriz e o schema não combinam: tabela do schema sem decisão (`missing`) e decisão de uma tabela que não existe mais (`extra`).
 export function policyGaps(

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { MAX_ORDERS_PER_CYCLE, type DecisionItem } from '@alvesting/contracts';
 import type { IsoDate } from '../../market-data/domain/dates.js';
+import { compare } from '../../../common/compare.js';
 
 // A política aleatória, a mesma para o Sorteio e para o Monte Carlo (plano, 2; docs/METODOLOGIA.md). Cada pregão sorteia
 // de 0 a 5 ordens. Cada ordem é SELL de uma posição da carteira (1% a 100% dela) ou BUY de uma ação do universo da
@@ -48,7 +49,7 @@ export function randomDecisions({
   const next = () => draw(seed, date, portfolio, counter++);
   const pick = <T>(list: readonly T[]): T => list[next() % list.length] as T;
 
-  const sellable = [...held].sort();
+  const sellable = [...held].sort(compare);
   const used = new Set<string>();
   const items: DecisionItem[] = [];
   const count = next() % (MAX_ORDERS_PER_CYCLE + 1);

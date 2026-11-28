@@ -8,6 +8,7 @@ import { canonicalBytes, sha256Hex } from './canonical-json.js';
 import { ARENA_RULES, type ArenaRules } from './rules.js';
 import { SCREENING, screen } from './screening.js';
 import { shuffleBySeed } from './shuffle.js';
+import { compare } from '../../../common/compare.js';
 
 // O briefing congelado às 07:30: a entrada comum a todos os modelos (plano 10; docs/DADOS.md, seção 18). Aqui só a
 // montagem, uma função pura de um retrato do banco: a mesma entrada dá os mesmos bytes e o mesmo SHA-256, em qualquer
@@ -121,7 +122,6 @@ export function changeBps(close: bigint, previous: bigint): number | null {
 }
 
 const iso = (date: Date): string => `${date.toISOString().slice(0, 19)}Z`;
-const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 const WEEK = /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/;
 const DECIMAL = /^-?\d+(\.\d+)?$/;
 
@@ -196,7 +196,7 @@ export function buildBriefing(snapshot: BriefingSnapshot): BuiltBriefing {
         // o trecho vai ao provedor da LLM: só se os termos da fonte deixam (domain/sources.ts); senão, só o título
         snippet: excerptAllowed(item.source) ? cleanText(item.snippet, SNIPPET_MAX) : '',
         // só ação do universo: o modelo não opera as outras. O ticker vem gravado, nunca se deduz do texto
-        tickers: [...new Set(item.tickers)].filter((ticker) => seen.has(ticker)).sort(),
+        tickers: [...new Set(item.tickers)].filter((ticker) => seen.has(ticker)).sort(compare),
       },
     ];
   });
@@ -224,7 +224,7 @@ export function buildBriefing(snapshot: BriefingSnapshot): BuiltBriefing {
     .map(([ticker]) => ticker);
 
   // --- barras: triagem e citadas ----------------------------------------------------------------------------
-  const barTickers = [...new Set([...screened, ...cited])].sort();
+  const barTickers = [...new Set([...screened, ...cited])].sort(compare);
   let barRows = 0;
   const byTicker: Record<string, Array<Array<string | number>>> = {};
   for (const ticker of barTickers) {

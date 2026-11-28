@@ -4,7 +4,7 @@ import { ACCOUNT_LIMITS } from '@alvesting/contracts/account-constants';
 // A conferência que as telas da conta fazem antes de enviar (etapa 11): o erro aparece no campo, ligado a ele, sem uma ida à api.
 // Quem manda é a api, que confere tudo de novo (apps/api/src/modules/account/infrastructure/auth.ts); os números vêm do mesmo lugar
 // (ACCOUNT_LIMITS). Cada função devolve a frase do erro, ou null quando o valor serve.
-const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@.]+\.[^\s@]+$/;
 
 export function validateEmail(value: string): string | null {
   const email = value.trim();

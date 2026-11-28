@@ -1,3 +1,5 @@
+import { compare } from '../../../common/compare.js';
+
 // Marcação de ticker na notícia: o padrão da B3 (quatro caracteres, o primeiro uma letra, mais um ou dois dígitos:
 // PETR4, B3SA3, BPAC11), validado contra os instrumentos conhecidos da etapa 4. Não se adivinha por nome de empresa
 // ("Petrobras" não vira PETR4): só o código escrito, em maiúsculas, vale.
@@ -15,5 +17,5 @@ export function findTickers(text: string, known: ReadonlySet<string>): string[] 
   for (const [candidate] of text.matchAll(CANDIDATE)) {
     if (known.has(candidate)) found.add(candidate);
   }
-  return [...found].sort();
+  return [...found].sort(compare);
 }

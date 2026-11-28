@@ -8,7 +8,8 @@ const PROLOG = /^\uFEFF?(?:\s|<\?xml\s[^<>?]*\?>|<!--[\s\S]*?-->)*/;
 // A tag raiz, com os atributos sempre entre aspas (como o validador os lê) e o fim, `>` ou `/>`. Cada atributo tem uma leitura só (o nome
 // não começa com espaço e para no `=`), então a falha volta em tempo linear.
 const ROOT = /<svg((?:\s+[^\s=/>"'<]+\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*\/?>/y;
-const ATTRIBUTE = /\s+([^\s=/>"'<]+)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/g;
+// um atributo da lista que a ROOT já conferiu; grudada (y), cada leitura começa onde a anterior parou, sem retentar do meio do texto
+const ATTRIBUTE = /\s+([^\s=/>"'<]+)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/gy;
 const LENGTH = /^\s*(\d+(?:\.\d+)?)(?:px)?\s*$/;
 
 export function withViewBox(svg: string): string {

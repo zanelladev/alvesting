@@ -23,6 +23,7 @@ import {
   type SettlementRules,
 } from './portfolio.js';
 import { randomDecisions, SORTEIO_PORTFOLIO } from './random-policy.js';
+import { compare } from '../../../common/compare.js';
 
 // A temporada recalculada do zero (plano, 16, etapa 7; docs/METODOLOGIA.md): do primeiro pregão até D, para cada
 // competidor, na ordem do dia: juros do caixa, eventos corporativos, ordens a preço de abertura, marcação no
@@ -124,7 +125,7 @@ export function prepare(market: Market): PreparedSession[] {
       index,
       date: session.date,
       bars: new Map([...session.bars].filter(([, b]) => b.openCents > 0n && b.closeCents > 0n)),
-      universe: [...new Set(session.universe)].sort(),
+      universe: [...new Set(session.universe)].sort(compare),
       cdi,
       events: [] as CorporateEvent[],
     };

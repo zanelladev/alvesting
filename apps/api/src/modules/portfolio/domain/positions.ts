@@ -1,5 +1,6 @@
 import { PORTFOLIO_LIMITS, type Position, type Totals } from '@alvesting/contracts';
 import { divRound, safeNumber } from '../../settlement/domain/money.js';
+import { compare } from '../../../common/compare.js';
 
 // As posições da carteira (plano §11, etapa 12; docs/API.md, seção 9): os lançamentos somados por ticker, com o preço médio, o valor de mercado
 // e o P&L. As contas são em bigint (centavos exatos); só o preço médio e o percentual arredondam, os dois pela regra do domínio (`divRound`: o
@@ -57,7 +58,7 @@ export function consolidate(
   let cost = 0n;
   let pricedCost = 0n;
   let value = 0n;
-  for (const ticker of [...sums.keys()].sort()) {
+  for (const ticker of [...sums.keys()].sort(compare)) {
     const { quantity, cost: positionCost } = sums.get(ticker)!;
     cost += positionCost;
     const base = {

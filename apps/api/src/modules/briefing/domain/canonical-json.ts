@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { compare } from '../../../common/compare.js';
 
 // Serialização canônica do briefing (docs/DADOS.md, seção 18): a mesma entrada dá sempre os mesmos bytes, e o SHA-256
 // público é o dos bytes exatos gravados no Blob. As regras:
@@ -55,7 +56,7 @@ function write(value: unknown, depth: number): string {
       }
       const record = value as Record<string, unknown>;
       const members = Object.keys(record)
-        .sort()
+        .sort(compare)
         .map((key) => `${text(key)}:${write(record[key], depth + 1)}`);
       return `{${members.join(',')}}`;
     }

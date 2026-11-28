@@ -16,6 +16,7 @@ import { FETCH_BUDGET_MS } from '../infrastructure/brapi.client.js';
 import type { MarketRepository } from '../infrastructure/market.repository.js';
 import type { UniverseRepository } from '../infrastructure/universe.repository.js';
 import type { BarLoader } from './bar-loader.js';
+import { compare } from '../../../common/compare.js';
 
 export type EodOutcome =
   | 'complete' // todo papel do conjunto obrigatório tem a barra do pregão
@@ -163,9 +164,9 @@ export class EodHandler {
     await this.market.seedCalendar(this.calendar.tradingDaysBetween(date, this.calendar.lastDay));
     // Liquida o pregão e os anteriores da janela que acabam de ser confirmados (a noite em que a brapi esteve fora), em ordem de data. Um
     // pregão que já estava confirmado não entra: barra atrasada dele foi gravada, mas a liquidação não reabre.
-    const settle = [
-      ...new Set([...confirmed, ...(confirmedBefore.has(date) ? [date] : [])]),
-    ].sort();
+    const settle = [...new Set([...confirmed, ...(confirmedBefore.has(date) ? [date] : [])])].sort(
+      compare,
+    );
     if (settle.length > 0) await this.settlement?.afterEod(settle);
     this.logger.log({ date, confirmed, settle }, 'eod concluído');
     return missing.length === 0 ? 'complete' : 'closed_incomplete';

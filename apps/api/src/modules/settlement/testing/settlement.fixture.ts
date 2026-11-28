@@ -15,6 +15,7 @@ import {
   type CsvRow,
 } from '../domain/fixtures/hand-checked.fixture.js';
 import type { Market } from '../domain/simulation.js';
+import { compare } from '../../../common/compare.js';
 
 export const day = (iso: IsoDate): Date => new Date(`${iso}T00:00:00Z`);
 
@@ -61,7 +62,7 @@ export async function seedMarket(
     for (const ticker of session.universe) tickers.add(ticker);
   }
   const ids = new Map<string, string>();
-  for (const ticker of [...tickers].sort()) {
+  for (const ticker of [...tickers].sort(compare)) {
     const id = newId();
     ids.set(ticker, id);
     await prisma.instrument.create({

@@ -5,6 +5,7 @@ import type { IsoDate } from '../../market-data/domain/dates.js';
 import type { TradingCalendar } from '../../market-data/domain/trading-calendar.js';
 import type { JobRunStore } from '../../messaging/infrastructure/job-run.store.js';
 import type { MessagingService } from '../../messaging/infrastructure/messaging.service.js';
+import { compare } from '../../../common/compare.js';
 
 type SettleMessage = Extract<QueueMessage, { type: 'settle' }>;
 
@@ -50,7 +51,7 @@ export class SettlementPublisher {
             day >= startDate &&
             calendar.tradingDaysBetween(startDate, day).length <= params.sessions,
         )
-        .sort();
+        .sort(compare);
       const date = inside[inside.length - 1];
       if (date === undefined) continue;
       messages.push({ type: 'settle', seasonId: season.id, date });

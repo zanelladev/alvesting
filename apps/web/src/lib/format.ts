@@ -8,7 +8,11 @@ function assertSafeInteger(value: number): void {
   if (!Number.isSafeInteger(value)) throw new RangeError(`inteiro seguro esperado, veio ${value}`);
 }
 
-const group = (digits: string): string => digits.replace(/\B(?=(\d{3})+$)/g, '.');
+// 1234567 -> 1.234.567: o primeiro grupo tem de 1 a 3 dígitos, e cada um dos outros, 3
+const group = (digits: string): string => {
+  const head = digits.length % 3 || 3;
+  return digits.slice(0, head) + digits.slice(head).replace(/\d{3}/g, '.$&');
+};
 const pad2 = (n: number | bigint): string => String(n).padStart(2, '0');
 
 // 123456789 centavos -> "R$ 1.234.567,89". BigInt: 90.071.992.547.409,91 (o maior inteiro seguro) em float arredondaria o centavo.

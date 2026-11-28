@@ -52,7 +52,10 @@ const iso = (date: Date): IsoDate => date.toISOString().slice(0, 10);
 // R$ 1.014.694,12, só com inteiros
 export function brl(cents: bigint): string {
   const abs = cents < 0n ? -cents : cents;
-  const reais = (abs / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  // o primeiro grupo tem de 1 a 3 dígitos, e cada um dos outros, 3
+  const digits = (abs / 100n).toString();
+  const head = digits.length % 3 || 3;
+  const reais = digits.slice(0, head) + digits.slice(head).replace(/\d{3}/g, '.$&');
   return `${cents < 0n ? '-' : ''}R$ ${reais},${(abs % 100n).toString().padStart(2, '0')}`;
 }
 

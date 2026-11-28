@@ -6,6 +6,7 @@ import type { IsoDate } from '../domain/dates.js';
 import type { InstrumentSeed } from '../domain/instruments.js';
 import type { Opening } from '../domain/opening-anomaly.js';
 import type { BrapiBar } from './brapi.client.js';
+import { compare } from '../../../common/compare.js';
 
 // Instrumentos, barras diárias e calendário de pregões. A barra gravada nunca é sobrescrita, de nenhuma fonte (docs/DADOS.md, seção 6):
 // só entra o que falta (INSERT ... ON CONFLICT DO NOTHING, que também serve a duas cargas ao mesmo tempo), e a barra que chega com valor
@@ -274,7 +275,7 @@ export class MarketRepository {
       ON CONFLICT (date) DO UPDATE SET source = 'BRAPI'
       WHERE trading_day.source = 'CALENDAR'
       RETURNING date`;
-    return rows.map((row) => toIso(row.date)).sort();
+    return rows.map((row) => toIso(row.date)).sort(compare);
   }
 
   // Dias previstos pela lista de feriados. Nunca rebaixa um dia já confirmado. Devolve quantos criou.

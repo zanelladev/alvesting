@@ -37,9 +37,9 @@ const RULES: ReadonlyArray<
   // o Prisma despeja os argumentos da chamada (nome, e-mail) no erro de validação
   [/(Invalid `prisma\.[^`]+` invocation:)[\s\S]*/g, '$1 [omitido]'],
   [RESET_PATH, '$1:token'],
-  // query string e fragmento de URL (?token=, ?code=, ?state=). A regra casa a URL inteira e tira a query na função: sem falha
+  // query string e fragmento de URL (?token=, ?code=, ?state=). A regra casa a URL inteira e fica só com o caminho: sem falha
   // depois do "http://" não há retrocesso, e "http://http://http://..." continua linear
-  [/https?:\/\/[^\s?#]*(?:[?#]\S*)?/g, (m) => m.replace(/[?#]\S*$/, '')],
+  [/(https?:\/\/[^\s?#]*)(?:[?#]\S*)?/g, '$1'],
   // parâmetro com cara de segredo fora de uma URL ("falhou com ?token=abc")
   [
     /([?&][\w.-]*(?:token|code|state|password|secret|key|session|sid|auth)[\w.-]*=)[^\s&]*/gi,

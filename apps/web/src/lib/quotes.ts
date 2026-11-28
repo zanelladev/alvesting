@@ -94,13 +94,15 @@ function checkedSecret(env: NonNullable<QuotesDeps['env']>): string {
   return secret;
 }
 
+const ARENA_CACHE: RequestInit['next'] = { revalidate: PUBLIC_CACHE_TTL_SECONDS, tags: [...TAGS] };
+
 // O que as leituras em JSON têm em comum: o segredo e o endereço conferidos antes do `fetch`, o cache de dados (por padrão, o da tag `arena`
 // e o tempo de vida da API pública), e o 404 da rota (o segredo que a api não reconhece) como defeito de configuração.
 async function readInternal<S extends z.ZodType>(
   path: string,
   schema: S,
   deps: QuotesDeps,
-  next: RequestInit['next'] = { revalidate: PUBLIC_CACHE_TTL_SECONDS, tags: [...TAGS] },
+  next: RequestInit['next'] = ARENA_CACHE,
 ): Promise<z.output<S>> {
   const secret = checkedSecret(deps.env ?? process.env);
   try {

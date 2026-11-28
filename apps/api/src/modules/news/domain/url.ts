@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { compare } from '../../../common/compare.js';
 
 // A URL da notícia vira a chave única (news_item.url_hash) e o link da página pública. Por isso:
 // - só http e https passam (javascript:, data: e file: seriam link malicioso na página);
@@ -33,8 +34,6 @@ const isTracking = (name: string): boolean => {
   const lower = name.toLowerCase();
   return lower.startsWith('utm_') || TRACKING.has(lower);
 };
-
-const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 export function normalizeUrl(input: string): string | null {
   const text = input.trim();

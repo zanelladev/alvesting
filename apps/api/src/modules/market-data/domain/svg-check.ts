@@ -47,7 +47,8 @@ const OPEN = new RegExp(
   'y',
 );
 const CLOSE = new RegExp(`</(${NAME})\\s*>`, 'y');
-const ATTRIBUTE = /\s+([^\s=/>"'<]+)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/g;
+// um atributo da lista que a OPEN já conferiu; grudada (y), cada leitura começa onde a anterior parou, sem retentar do meio do texto
+const ATTRIBUTE = /\s+([^\s=/>"'<]+)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/gy;
 const XML_DECLARATION = /^<\?xml\s[^<>?]*\?>/;
 const ENCODING = /\bencoding\s*=\s*["']([^"']*)["']/;
 const XML_ENTITY = /&(?:#(\d{1,7})|#x([0-9a-fA-F]{1,6})|(lt|gt|amp|quot|apos));/g;

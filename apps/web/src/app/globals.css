@@ -861,9 +861,13 @@
     .mais:popover-open {
       @apply inset-auto top-40 w-60 rounded-xl border border-hairline p-1 shadow-(--shadow-raised);
       left: calc(max(2rem, (100% - var(--coluna) - 15.5rem - 3px) / 2) + 15.5rem + 10px);
-      position-anchor: --mais;
-      top: anchor(top);
-      left: calc(anchor(right) + 1.3125rem);
+    }
+    @supports (anchor-name: --mais) {
+      .mais:popover-open {
+        position-anchor: --mais;
+        top: anchor(top);
+        left: calc(anchor(right) + 1.3125rem);
+      }
     }
     .mais-topo {
       @apply hidden;

@@ -5,6 +5,7 @@ import type { RssSource } from './sources.js';
 import { SNIPPET_MAX, TITLE_MAX, cleanText } from './text.js';
 import { findTickers } from './tickers.js';
 import { hashOfNormalized, normalizeUrl } from './url.js';
+import { compare } from '../../../common/compare.js';
 
 // A notícia pronta para gravar (news_item): tudo que veio de fora já passou por cleanText, a URL já foi normalizada
 // e os tickers já foram validados contra os instrumentos conhecidos.
@@ -74,7 +75,7 @@ export function cvmDraft(
     source: 'cvm-ipe',
     title,
     snippet: type.startsWith('Outros Comunicados') ? '' : type,
-    tickers: [...new Set(tickers)].sort(),
+    tickers: [...new Set(tickers)].sort(compare),
     // a CVM informa só o dia da entrega: meia-noite de Brasília
     publishedAt: publishedAt(brasiliaInstant(doc.deliveredOn, '00:00'), now),
   };

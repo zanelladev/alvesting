@@ -1,5 +1,6 @@
 import { addDays, brasiliaDate, isIsoDate, type IsoDate } from '../../market-data/domain/dates.js';
 import { isTickerShape } from './tickers.js';
+import { compare } from '../../../common/compare.js';
 
 // CVM, dados abertos (docs/DADOS.md, seção 14). Dois arquivos ZIP por ano:
 // - IPE: os documentos que as companhias entregam (fato relevante, comunicado ao mercado...), um por linha;
@@ -156,7 +157,7 @@ export function buildTickerCnpj(
     addTo(byPrefix, code.slice(0, 4), cnpj);
   }
   const result = new Map<string, string>();
-  for (const ticker of [...known].sort()) {
+  for (const ticker of [...known].sort(compare)) {
     const direct = byCode.get(ticker);
     if (direct) {
       if (direct.size === 1) result.set(ticker, [...direct][0]!);

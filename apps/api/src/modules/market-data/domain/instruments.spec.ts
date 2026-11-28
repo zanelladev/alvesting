@@ -69,7 +69,7 @@ describe('seedOf: uma linha da lista da brapi vira o papel a semear', () => {
   });
 
   it('o nome é dado de terceiro: sem caractere de controle, com teto, e sem nome vale o código', () => {
-    expect(seedOf({ ticker: 'PETR4', name: '  PETRO\u0000BRAS‮  ' })?.name).toBe('PETRO BRAS');
+    expect(seedOf({ ticker: 'PETR4', name: '  PETRO\u0000BRAS\u202E  ' })?.name).toBe('PETRO BRAS');
     expect(seedOf({ ticker: 'PETR4', name: 'x'.repeat(200) })?.name).toHaveLength(60);
     expect(seedOf({ ticker: 'PETR4', name: '   ' })?.name).toBe('PETR4');
     expect(seedOf({ ticker: 'PETR4', name: null })?.name).toBe('PETR4');

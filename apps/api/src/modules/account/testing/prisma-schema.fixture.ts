@@ -47,9 +47,9 @@ export function parseSchema(text: string): SchemaModel[] {
       line.startsWith('@@')
     )
       continue;
-    const field = /^(\w+)\s+(\w+)(\[\])?(\?)?\s*(.*)$/.exec(line);
+    const field = /^(\w+)\s+(\w+)(\[\])?(\?)?/.exec(line);
     if (!field) continue;
-    const attrs = field[5] ?? '';
+    const attrs = line.slice(field[0].length);
     const relation = /@relation\(([^)]*)\)/.exec(attrs)?.[1];
     const relationFields =
       relation === undefined

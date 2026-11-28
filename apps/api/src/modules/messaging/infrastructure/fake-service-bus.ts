@@ -1,5 +1,6 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { compare } from '../../../common/compare.js';
 
 // O Service Bus FALSO (SERVICEBUS_FAKE_DIR; só fora de produção, service-bus-client.ts): o pedaço do cliente do SDK que as rotas de admin
 // usam, em arquivos. Existe para o e2e do painel (o emulador do Service Bus não cabe na máquina do Artur, e nenhum teste fala com a
@@ -44,7 +45,7 @@ export class FakeServiceBus {
       return [];
     }
     const messages = [];
-    for (const name of names.sort()) {
+    for (const name of names.sort(compare)) {
       if (messages.length >= max) break;
       const file = path.join(this.folder(queue, 'dead'), name);
       try {
