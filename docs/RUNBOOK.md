@@ -667,9 +667,10 @@ validador de hoje recusa.
 
 ### 12.8 `abertura-anomala`
 
-**Não ensaiado.** O sinal só foi visto nos testes, com a brapi falsa. O caso que o motivou, o RAIZ4 cotado por lote de 100 a partir de
-03/11/2026, foi achado à mão, numa varredura da abertura de cada ação contra o fechamento anterior, e corrigido em 15/11/2026
-(`docs/METODOLOGIA.md`, "O RAIZ4 cotado por lote").
+**Não ensaiado.** O caso que motivou o sinal, o RAIZ4 cotado por lote de 100 a partir de 03/11/2026, foi achado à mão, numa varredura
+da abertura de cada ação contra o fechamento anterior, e corrigido em 15/11/2026 (`docs/METODOLOGIA.md`, "O RAIZ4 cotado por lote"). O
+sinal disparou de verdade uma vez, na noite de 24/11/2026: o grupamento de 37 para 1 do FASA3, registrado pelo painel em 28/11/2026
+(`docs/METODOLOGIA.md`, "O grupamento do FASA3").
 
 Quando: o `BarLoader` gravou a barra nova de um papel com a abertura **acima de 3 vezes ou abaixo de 1/3 do fechamento anterior** (o da
 barra gravada antes dela) e **não há evento corporativo** do papel com data ex naquele dia. A linha traz `count` e `first` (os 20

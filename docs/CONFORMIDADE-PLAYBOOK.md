@@ -7,7 +7,7 @@ Lido no commit `ce005fe` do Playbook, em 06/11/2026 (em 23/11/2026 ele ainda é 
 **Prazo de entrega: 30/11/2026 (segunda-feira).**
 
 **Status:** **atende** · **parcial** (feito em parte; o que falta está dito) · **pendente** (não feito) · **depende do Artur** (uma
-decisão, uma conta ou uma entrega que só ele faz). **Estado em 28/11/2026, sem enfeite:** o repositório é público no GitHub, com 52
+decisão, uma conta ou uma entrega que só ele faz). **Estado em 28/11/2026, sem enfeite:** o repositório é público no GitHub, com 53
 commits, todos direto na `main` e sem PR; o CI e o deploy rodam no GitHub Actions; o site e a api estão no ar na Azure, sempre ligados
 desde 15/11/2026; a Temporada 1 está ao vivo desde 16/11/2026, depois dos 23 pregões retroativos; o site não mostra qual pregão foi
 retroativo, por decisão do Artur; a Wiki está publicada desde 28/11/2026, gerada do `docs/`; o SonarCloud não está ligado; o PAC VIII (squad, peer review, parceiro) é todo do Artur.
@@ -21,7 +21,7 @@ retroativo, por decisão do Artur; a Wiki está publicada desde 28/11/2026, gera
 | **Produto** | A arena, a conta com a LGPD, a carteira (com a comparação com a arena) e o painel de admin, testados (no CI do commit `86d72c9`, de 20/11/2026: 3.274 testes na api, 992 no site, 504 nos contratos e 2.141 execuções do e2e em três aparelhos), no ar na Azure, com a Temporada 1 real ao vivo desde 16/11/2026 | Dizer no pôster e na apresentação que os 23 primeiros pregões foram retroativos (seção 9.3) e manter o sistema no ar e estável até a divulgação das notas |
 | **Documentação mínima** | Requisitos, user stories com os fluxos completos, C4 e instruções de deploy, 40 ADRs, e a [Wiki](https://github.com/zanelladev/alvesting/wiki) gerada deles (publicada em 28/11/2026) | Nada: a Wiki é atualizada a cada mudança do `docs/` ([QUALIDADE.md](QUALIDADE.md), seção 8) |
 | **Engenharia** | CI/CD rodando no GitHub Actions (o `86d72c9` passou no CI e foi implantado pelo deploy), cobertura de 91,3% na api e 68,3% no site, análise estática no CI, observabilidade implantada na Azure, com alertas que já dispararam de verdade, inclusive a regra de log desde 19/11/2026 | O SonarCloud ligado (o projeto e o segredo são do Artur) |
-| **Riscos do critério 5 (eliminatório)** | O código de terceiros registrado com licença; o retroativo marcado no banco e na API pública; a correção do RAIZ4 registrada na metodologia | **O que ficou do sistema visual anterior** (seção 9.1: a arquitetura de informação e algumas medidas; desde 18/11/2026 o sistema visual é o do ADR 0041), **o retroativo sem rótulo no site** (seção 9.3) e **o histórico curto do git, sem PR** (seção 2, item 5): o desenho, o rótulo e o histórico são decisões do Artur |
+| **Riscos do critério 5 (eliminatório)** | O código de terceiros registrado com licença; o retroativo marcado no banco e na API pública; as correções do RAIZ4 e do FASA3 registradas na metodologia | **O que ficou do sistema visual anterior** (seção 9.1: a arquitetura de informação e algumas medidas; desde 18/11/2026 o sistema visual é o do ADR 0041), **o retroativo sem rótulo no site** (seção 9.3) e **o histórico curto do git, sem PR** (seção 2, item 5): o desenho, o rótulo e o histórico são decisões do Artur |
 
 ---
 
@@ -180,9 +180,12 @@ cada ciclo diz o modo (`RETROATIVO` ou `AO_VIVO`) e a hora real em que rodou, e 
 por decisão do Artur em 18/11/2026, nenhuma tela marca o pregão retroativo. Apresentar um pregão retroativo como se fosse ao vivo seria
 falsificação de resultado, então o pôster e a apresentação têm de dizer o que o banco e a metodologia já dizem.
 
-**Uma correção registrada.** Em 15/11/2026, a referência igual-peso estava inflada pelo RAIZ4, cotado por lote de 100 ações desde
+**Duas correções registradas.** Em 15/11/2026, a referência igual-peso estava inflada pelo RAIZ4, cotado por lote de 100 ações desde
 03/11/2026 sem evento registrado (−4,9% em vez de −22,2% em 13/11). O evento entrou pelo painel como grupamento 100:1, a temporada foi
-liquidada de novo, e a nota com o antes e o depois está no `docs/METODOLOGIA.md` ("O RAIZ4 cotado por lote").
+liquidada de novo, e a nota com o antes e o depois está no `docs/METODOLOGIA.md` ("O RAIZ4 cotado por lote"). Em 28/11/2026, o mesmo
+com o FASA3, grupado de 37 para 1 em 24/11/2026 sem evento registrado (−15,4% em vez de −20,6% em 27/11): o grupamento entrou pelo
+painel, a temporada foi liquidada de novo, e a nota está no `docs/METODOLOGIA.md` ("O grupamento do FASA3"). Nos dois casos, só as
+referências e o Monte Carlo mudaram; nenhum modelo tinha o papel.
 
 ### 9.4 O tema impedido "gestão financeira" e o tema "IA só por prompt"
 
