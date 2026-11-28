@@ -48,7 +48,7 @@ const OPEN = new RegExp(
 );
 const CLOSE = new RegExp(`</(${NAME})\\s*>`, 'y');
 // um atributo da lista que a OPEN já conferiu; grudada (y), cada leitura começa onde a anterior parou, sem retentar do meio do texto
-const ATTRIBUTE = /\s+([^\s=/>"'<]+)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/gy;
+const ATTRIBUTE = /\s+([^\s=/>"'<]+)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/y;
 const XML_DECLARATION = /^<\?xml\s[^<>?]*\?>/;
 const ENCODING = /\bencoding\s*=\s*["']([^"']*)["']/;
 const XML_ENTITY = /&(?:#(\d{1,7})|#x([0-9a-fA-F]{1,6})|(lt|gt|amp|quot|apos));/g;
@@ -205,9 +205,13 @@ export function svgRefusal(input: string): string | null {
     }
     const element = local.toLowerCase();
     if (BLOCKED_ELEMENTS.has(element)) return `elemento <${element}>`;
-    for (const [, name, double, single] of attributes.matchAll(ATTRIBUTE)) {
+    ATTRIBUTE.lastIndex = 0;
+    let attribute = ATTRIBUTE.exec(attributes);
+    while (attribute) {
+      const [, name, double, single] = attribute;
       const refusal = attributeRefusal(name!, double ?? single ?? '');
       if (refusal) return refusal;
+      attribute = ATTRIBUTE.exec(attributes);
     }
     if (selfClosing === '') {
       open.push(qualified);

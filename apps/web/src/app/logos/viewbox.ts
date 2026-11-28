@@ -9,7 +9,7 @@ const PROLOG = /^\uFEFF?(?:\s|<\?xml\s[^<>?]*\?>|<!--[\s\S]*?-->)*/;
 // não começa com espaço e para no `=`), então a falha volta em tempo linear.
 const ROOT = /<svg((?:\s+[^\s=/>"'<]+\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*\/?>/y;
 // um atributo da lista que a ROOT já conferiu; grudada (y), cada leitura começa onde a anterior parou, sem retentar do meio do texto
-const ATTRIBUTE = /\s+([^\s=/>"'<]+)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/gy;
+const ATTRIBUTE = /\s+([^\s=/>"'<]+)\s*=\s*(?:"([^"<]*)"|'([^'<]*)')/y;
 const LENGTH = /^\s*(\d+(?:\.\d+)?)(?:px)?\s*$/;
 
 export function withViewBox(svg: string): string {
@@ -18,9 +18,13 @@ export function withViewBox(svg: string): string {
   const attributes = ROOT.exec(svg)?.[1];
   if (attributes === undefined) return svg;
   const values = new Map<string, string>();
-  for (const [, name, double, single] of attributes.matchAll(ATTRIBUTE)) {
+  ATTRIBUTE.lastIndex = 0;
+  let attribute = ATTRIBUTE.exec(attributes);
+  while (attribute) {
+    const [, name, double, single] = attribute;
     // o XML não deixa repetir atributo; se vier, vale o primeiro
     if (!values.has(name!)) values.set(name!, double ?? single ?? '');
+    attribute = ATTRIBUTE.exec(attributes);
   }
   // o nome tem caixa: um `viewbox` em minúsculas o navegador ignora
   if (values.has('viewBox')) return svg;
