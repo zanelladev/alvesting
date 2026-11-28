@@ -156,8 +156,19 @@ Container Apps falso para provar a ordem do rollout.
 ### Ligar o SonarCloud
 
 **Ligado em 28/11/2026:** a organização `zanelladev`, o projeto `zanelladev_alvesting`, a análise automática desligada e o segredo no
-GitHub. A primeira análise do CI (commit `d9f8a8b`) mediu 80,0% de cobertura em 41.847 linhas e apontou 17 bugs, 6 vulnerabilidades e
-18 *code smells*, ainda não revisados. Os passos abaixo ficam para refazer a ligação.
+GitHub. A primeira análise do CI (commit `d9f8a8b`) mediu 80,0% de cobertura em 41.847 linhas e apontou 41 problemas: 17 bugs, 6
+vulnerabilidades e 18 *code smells*. Revistos no mesmo dia:
+
+- **28 corrigidos no código** (commits `2dde592` e `cf97a82`): os 16 `sort()` de texto com a função `compare` (`apps/api/src/common`, a
+  ordem de sempre, a das unidades UTF-16), as 8 regex que podiam retroceder em tempo maior que linear, o `left` repetido do menu "Mais"
+  (agora num `@supports`), o caractere bidirecional de um teste (agora escape), o endereço do LLM falso em `https` e o cache padrão das
+  cotações numa constante.
+- **13 marcados no painel**, cada um com o motivo: 9 falsos positivos (as faixas de IP reservadas que a api pula no `X-Forwarded-For`, os
+  três contêineres roláveis com `tabIndex`, que o axe pede, e o invólucro do campo de número da Arc) e 4 aceitos (a senha do login da api
+  no desenvolvimento, pública no `.env.example` e recusada em produção, e o `PATH` nas ferramentas de desenvolvimento e teste).
+
+A análise do `cf97a82` ficou sem problema aberto, com nota A em confiabilidade, segurança e manutenibilidade, 80,0% de cobertura, 0,2%
+de duplicação e o *quality gate* aprovado. Os passos abaixo ficam para refazer a ligação.
 
 O CI já tem o passo e a configuração: `sonar-project.properties` na raiz (o escopo e as exclusões, iguais aos da cobertura) e a action
 `SonarSource/sonarqube-scan-action` v8.4.1 fixada pelo SHA do commit da release (`.github/workflows/ci.yml`, job `coverage`). Sem o segredo
