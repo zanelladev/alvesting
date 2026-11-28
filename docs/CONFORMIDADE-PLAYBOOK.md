@@ -7,10 +7,10 @@ Lido no commit `ce005fe` do Playbook, em 06/11/2026 (em 23/11/2026 ele ainda é 
 **Prazo de entrega: 30/11/2026 (segunda-feira).**
 
 **Status:** **atende** · **parcial** (feito em parte; o que falta está dito) · **pendente** (não feito) · **depende do Artur** (uma
-decisão, uma conta ou uma entrega que só ele faz). **Estado em 23/11/2026, sem enfeite:** o repositório é público no GitHub, com 51
+decisão, uma conta ou uma entrega que só ele faz). **Estado em 28/11/2026, sem enfeite:** o repositório é público no GitHub, com 52
 commits, todos direto na `main` e sem PR; o CI e o deploy rodam no GitHub Actions; o site e a api estão no ar na Azure, sempre ligados
 desde 15/11/2026; a Temporada 1 está ao vivo desde 16/11/2026, depois dos 23 pregões retroativos; o site não mostra qual pregão foi
-retroativo, por decisão do Artur; a Wiki não está publicada; o SonarCloud não está ligado; o PAC VIII (squad, peer review, parceiro) é todo do Artur.
+retroativo, por decisão do Artur; a Wiki está publicada desde 28/11/2026, gerada do `docs/`; o SonarCloud não está ligado; o PAC VIII (squad, peer review, parceiro) é todo do Artur.
 
 ---
 
@@ -19,7 +19,7 @@ retroativo, por decisão do Artur; a Wiki não está publicada; o SonarCloud nã
 | | O que está feito | O que falta até 30/11/2026 |
 |---|---|---|
 | **Produto** | A arena, a conta com a LGPD, a carteira (com a comparação com a arena) e o painel de admin, testados (no CI do commit `86d72c9`, de 20/11/2026: 3.274 testes na api, 992 no site, 504 nos contratos e 2.141 execuções do e2e em três aparelhos), no ar na Azure, com a Temporada 1 real ao vivo desde 16/11/2026 | Dizer no pôster e na apresentação que os 23 primeiros pregões foram retroativos (seção 9.3) e manter o sistema no ar e estável até a divulgação das notas |
-| **Documentação mínima** | Requisitos, user stories com os fluxos completos, C4 e instruções de deploy, 40 ADRs | Publicar a Wiki: o gerador está pronto, e falta o Artur criar a primeira página no GitHub |
+| **Documentação mínima** | Requisitos, user stories com os fluxos completos, C4 e instruções de deploy, 40 ADRs, e a [Wiki](https://github.com/zanelladev/alvesting/wiki) gerada deles (publicada em 28/11/2026) | Nada: a Wiki é atualizada a cada mudança do `docs/` ([QUALIDADE.md](QUALIDADE.md), seção 8) |
 | **Engenharia** | CI/CD rodando no GitHub Actions (o `86d72c9` passou no CI e foi implantado pelo deploy), cobertura de 91,3% na api e 68,3% no site, análise estática no CI, observabilidade implantada na Azure, com alertas que já dispararam de verdade, inclusive a regra de log desde 19/11/2026 | O SonarCloud ligado (o projeto e o segredo são do Artur) |
 | **Riscos do critério 5 (eliminatório)** | O código de terceiros registrado com licença; o retroativo marcado no banco e na API pública; a correção do RAIZ4 registrada na metodologia | **O que ficou do sistema visual anterior** (seção 9.1: a arquitetura de informação e algumas medidas; desde 18/11/2026 o sistema visual é o do ADR 0041), **o retroativo sem rótulo no site** (seção 9.3) e **o histórico curto do git, sem PR** (seção 2, item 5): o desenho, o rótulo e o histórico são decisões do Artur |
 
@@ -42,7 +42,7 @@ retroativo, por decisão do Artur; a Wiki não está publicada; o SonarCloud nã
 
 | # | Item | Status | Evidência e o que falta |
 |---|---|---|---|
-| 1 | Documentação em Wiki junto ao repositório | **parcial**; depende do Artur | `node scripts/wiki.mjs` gera a Home, a `_Sidebar` e uma página por documento e por ADR em `.data/wiki/`, com os links reescritos e teste (`scripts/wiki.test.mjs`). O repositório já é público e tem a Wiki ligada; falta o Artur criar a primeira página pelo site do GitHub (o repositório da Wiki só nasce assim), e depois a publicação são os passos 3 e 4 da [QUALIDADE.md](QUALIDADE.md), seção 8 |
+| 1 | Documentação em Wiki junto ao repositório | **atende** | A [Wiki](https://github.com/zanelladev/alvesting/wiki) está publicada desde 28/11/2026: `node scripts/wiki.mjs` gera a Home, a `_Sidebar` e uma página por documento e por ADR (64 páginas), com os links reescritos e teste (`scripts/wiki.test.mjs`). A fonte continua sendo o `docs/`; para atualizar, os passos 3 e 4 da [QUALIDADE.md](QUALIDADE.md), seção 8 |
 | 2 | Pipeline CI/CD configurado e funcionando | **atende** | `.github/workflows/ci.yml` (lint, tipos, unidade e integração, cobertura, e2e, Lighthouse, imagens, check da infra) e `deploy.yml` (blue/green com volta automática) rodam no GitHub Actions a cada push na `main`; o `86d72c9` (20/11/2026) passou nos dois. O CI reprova também o teste instável, o que falha e passa na nova tentativa (`failOnFlakyTests`). Antes do GitHub, os dois foram validados com o `actionlint` e o `scripts/deploy.test.mjs`, que executa o `deploy.yml` contra um Container Apps falso |
 | 3 | Análise estática de código e segurança | **parcial**; depende do Artur | TypeScript estrito, ESLint com checagem de tipos, Prettier, `docs:check` e o check da infra rodam no CI a cada push, e o `actionlint` antes de mudar um workflow. O SonarCloud está configurado (`sonar-project.properties` e o passo no `ci.yml`) e **não ligado**: sem o segredo `SONAR_TOKEN`, o passo é pulado com um aviso (como no CI do `86d72c9`). Falta o Artur criar o projeto no SonarCloud e o segredo no GitHub: [QUALIDADE.md](QUALIDADE.md), seção 7 |
 | 4 | Monitoramento ou observabilidade | **atende** | OpenTelemetry para o Application Insights, logs Pino no Log Analytics, alertas por e-mail e um runbook por alerta (`apps/api/src/telemetry/`, `infra/modules/alerts.bicep`, `docs/RUNBOOK.md`), implantados na Azure com a infra. Os alertas já dispararam de verdade: o da DLQ em 10, 13, 15 e 19/11/2026, e o da CPU do banco em 17/11/2026 (o histórico de alertas da Azure, lido em 23/11/2026). A regra de log dos sinais da aplicação (`alvesting-sinais-da-aplicacao`) não disparou até 18/11/2026, porque a consulta usava construções que a regra de alerta não aceita (`docs/INFRA.md`, 5.3); corrigida e aplicada em 18/11/2026, ela dispara desde 19/11/2026: o `job-falhou` da leitura do Banco Central (de 19 a 22/11/2026) e o `filtro-de-vazamento` (19 e 23/11/2026: o raciocínio bruto de um modelo repetiu trechos do prompt, e a justificativa pública saiu limpa). O Application Insights é uma ferramenta de APM do mesmo tipo das que o Playbook cita (New Relic, Datadog) |
@@ -137,7 +137,7 @@ retroativo, por decisão do Artur; a Wiki não está publicada; o SonarCloud nã
 | Repositório público no GitHub, com histórico de commits | 30/11/2026 | **atende** (público desde 09/11/2026); o histórico curto e sem PR é o risco da seção 2, item 5 |
 | Aplicação em ambiente produtivo, pública e estável, sem depender do notebook | 30/11/2026, e no ar até a divulgação das notas | **atende** (seção 2, item 1): na Azure, sempre ligada desde 15/11/2026; falta mantê-la até as notas |
 | Pôster digital em PDF, A0 vertical, com QR Code | 30/11/2026 | **pendente**; depende do Artur |
-| Documentação de arquitetura, requisitos e decisões técnicas, com Wiki | 30/11/2026 | **parcial**: os documentos estão feitos; a Wiki espera o Artur criar a primeira página (seção 3, item 1) |
+| Documentação de arquitetura, requisitos e decisões técnicas, com Wiki | 30/11/2026 | **atende**: os documentos estão feitos, e a Wiki está publicada desde 28/11/2026 (seção 3, item 1) |
 | Critérios obrigatórios da linha | 30/11/2026 | seção 2 |
 | PAC VIII: software em release, evidências de peer review (PRs e issues no squad) e termo de aceite do parceiro (ou a evidência equivalente da modalidade Comunidade) | 30/11/2026 | depende do Artur: o squad, o peer review (os commits desta fase foram direto na `main`, sem PR) e o termo de aceite. Ainda não há tag nem release no GitHub: ela sai perto da entrega, com o OK do Artur |
 | Visitar uma noite do Poster + Demo Day e avaliar os colegas | 10, 15 e 16/12/2026 | depende do Artur. A Temporada 1 só termina depois, em 30/12/2026 |

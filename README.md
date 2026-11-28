@@ -31,7 +31,7 @@ Projeto acadêmico (TCC). Nada aqui é recomendação de investimento.
 
 ## O Playbook da Católica SC
 
-A Alvesting é o projeto de Portfólio do Artur na linha **Web Apps** do [Portfolio Playbook](https://github.com/CatolicaSC-Portfolio/The-Portfolio-Playbook). O checklist item por item, com o que está feito, o que falta até a entrega de 30/11/2026 e os riscos, está na [conformidade com o Playbook](docs/CONFORMIDADE-PLAYBOOK.md). A documentação mínima da linha: [requisitos](docs/REQUISITOS.md), [user stories](docs/USER-STORIES.md), [arquitetura C4](docs/ARQUITETURA.md) e as [instruções de deploy](docs/DEPLOY.md) ("Como implantar"). A cobertura que a prova de autoria confere (75% no backend e 25% no frontend) sai do `pnpm coverage` ([QUALIDADE.md](docs/QUALIDADE.md)), e a Wiki é gerada do `docs/` pelo `node scripts/wiki.mjs`.
+A Alvesting é o projeto de Portfólio do Artur na linha **Web Apps** do [Portfolio Playbook](https://github.com/CatolicaSC-Portfolio/The-Portfolio-Playbook). O checklist item por item, com o que está feito, o que falta até a entrega de 30/11/2026 e os riscos, está na [conformidade com o Playbook](docs/CONFORMIDADE-PLAYBOOK.md). A documentação mínima da linha: [requisitos](docs/REQUISITOS.md), [user stories](docs/USER-STORIES.md), [arquitetura C4](docs/ARQUITETURA.md) e as [instruções de deploy](docs/DEPLOY.md) ("Como implantar"). A cobertura que a prova de autoria confere (75% no backend e 25% no frontend) sai do `pnpm coverage` ([QUALIDADE.md](docs/QUALIDADE.md)), e a [Wiki](https://github.com/zanelladev/alvesting/wiki) é gerada do `docs/` pelo `node scripts/wiki.mjs`.
 
 ## Referências e o que é nosso
 
