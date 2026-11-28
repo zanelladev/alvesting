@@ -151,9 +151,13 @@ Container Apps falso para provar a ordem do rollout.
 | **`infra/tests/check.mjs`** | o Bicep compila sem erro nem aviso, o `bicep lint` limpo e os invariantes de segurança da infra (os papéis por fila e por container, as rotas sem cache, os segredos de cada workload) | o job `check` do CI |
 | **`actionlint`** (com o ShellCheck) | os workflows do GitHub Actions, inclusive os scripts de cada `run:` | à mão, antes de mudar um workflow (`CLAUDE.md`) |
 | **Testes que conferem regras do repositório** | `runbook.spec.ts` (todo alerta e toda ação de auditoria têm seção no runbook), `table-policy.spec.ts` (toda tabela tem a política do papel da api), `public-quotes.spec.ts` (nenhum campo de preço fora da lista branca), `quotes-boundary.spec.ts` (só um módulo do site lê o segredo das cotações) | `pnpm test` |
-| **SonarCloud** (SonarQube Cloud) | bugs, *code smells*, vulnerabilidades, *security hotspots*, duplicação e a cobertura dos três `lcov.info` | o job `coverage` do CI, **só com o segredo `SONAR_TOKEN`**: ainda não ligado |
+| **SonarCloud** (SonarQube Cloud) | bugs, *code smells*, vulnerabilidades, *security hotspots*, duplicação e a cobertura dos três `lcov.info` | o job `coverage` do CI, com o segredo `SONAR_TOKEN`: ligado desde 28/11/2026, no projeto [`zanelladev_alvesting`](https://sonarcloud.io/project/overview?id=zanelladev_alvesting) |
 
-### Ligar o SonarCloud (depois que o repositório for público)
+### Ligar o SonarCloud
+
+**Ligado em 28/11/2026:** a organização `zanelladev`, o projeto `zanelladev_alvesting`, a análise automática desligada e o segredo no
+GitHub. A primeira análise do CI (commit `d9f8a8b`) mediu 80,0% de cobertura em 41.847 linhas e apontou 17 bugs, 6 vulnerabilidades e
+18 *code smells*, ainda não revisados. Os passos abaixo ficam para refazer a ligação.
 
 O CI já tem o passo e a configuração: `sonar-project.properties` na raiz (o escopo e as exclusões, iguais aos da cobertura) e a action
 `SonarSource/sonarqube-scan-action` v8.4.1 fixada pelo SHA do commit da release (`.github/workflows/ci.yml`, job `coverage`). Sem o segredo
@@ -169,8 +173,8 @@ mudar; o tutorial do próprio SonarCloud guia cada passo. Para ligar:
    análise automática não importa cobertura, e com ela ligada a análise do CI falha (documentação do SonarCloud, "Automatic analysis").
 5. Gerar o token que o tutorial do **GitHub Actions** mostra (no plano Free, um token pessoal: **My Account > Security**).
 6. No GitHub: **Settings > Secrets and variables > Actions > New repository secret**, nome `SONAR_TOKEN`, com o token.
-7. Trocar o `PREENCHER` das duas linhas do `sonar-project.properties` (`sonar.organization` e `sonar.projectKey`) pelas chaves dos passos
-   2 e 3, e fazer o push. O job `coverage` roda a análise, e o painel do projeto mostra a cobertura que o Vitest mediu.
+7. Pôr nas duas linhas do `sonar-project.properties` (`sonar.organization` e `sonar.projectKey`) as chaves dos passos 2 e 3 (hoje,
+   `zanelladev` e `zanelladev_alvesting`), e fazer o push. O job `coverage` roda a análise, e o painel do projeto mostra a cobertura que o Vitest mediu.
 8. Conferir na aba **Code** do projeto que só entrou o código da api, do site e dos contratos, e que os testes aparecem como testes.
 
 Limites que valem saber: no plano Free a análise é só do ramo principal e dos PRs que miram nele, e PR vindo de fork não recebe o segredo
