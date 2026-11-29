@@ -156,7 +156,6 @@ export const ROUTES = [
   '/arena',
   '/arena?filtro=SELL#feed',
   '/explorar',
-  '/chat',
   '/ranking',
   `/modelos/${MODEL}`,
   `/ciclos/${CYCLE_DAY}`,

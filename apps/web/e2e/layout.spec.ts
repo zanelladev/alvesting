@@ -242,12 +242,11 @@ test.describe('casca do app', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/ranking');
     const nav = page.getByRole('navigation', { name: 'Principal' });
-    // as quatro áreas e a conta no pé (a busca mora nas telas, o Explorar e as Ações: o "Buscar" saiu do topo da lateral em 18/11/2026)
+    // as três áreas e a conta no pé (a busca mora nas telas, o Explorar e as Ações: o "Buscar" saiu do topo da lateral em 18/11/2026)
     const links = [
       ['Arena', '/arena'],
       ['Explorar', '/explorar'],
       ['Carteira', '/carteira'],
-      ['Chat', '/chat'],
       ['Conta', '/conta'],
     ] as const;
     await expect(nav.getByRole('link')).toHaveText(links.map(([name]) => name));
@@ -264,7 +263,6 @@ test.describe('casca do app', () => {
     // cada área marca o seu item; entrar e criar conta moram na área da conta (o grupo (auth), na casca do app, desde 06/11/2026)
     for (const [route, area] of [
       ['/acoes', 'Explorar'],
-      ['/chat', 'Chat'],
       ['/entrar?proximo=%2Fconta', 'Conta'],
       ['/cadastro', 'Conta'],
     ] as const) {
@@ -288,7 +286,7 @@ test.describe('casca do app', () => {
     const banner = (await page.getByRole('banner').boundingBox())!;
     expect(banner).toMatchObject({ x: 33, y: 0, width: 248, height: 720 });
     const links = await page.getByRole('banner').getByRole('link').all();
-    expect(links).toHaveLength(6);
+    expect(links).toHaveLength(5);
     for (const link of links) {
       const box = (await link.boundingBox())!;
       expect(box.width, await link.innerText()).toBeGreaterThanOrEqual(43.95);
@@ -305,8 +303,8 @@ test.describe('casca do app', () => {
 
   // A página regrada do app: a lateral e a coluna de até 1.040 px ficam juntas, com um fio só entre as duas, e o conjunto fica no centro,
   // entre as duas células de fora, com o fio de 1 px de cada lado (a folha no vão). A barra secundária é a célula da direita: na arena, ao
-  // lado só do feed (as carteiras, de 380 px, na faixa de baixo); no explorar, ao lado de tudo (300 px). O chat fica no centro da coluna.
-  test('em 1440 px a lateral e a coluna de 1.040 px ficam juntas no centro, a barra fica à direita e o chat no centro', async ({
+  // lado só do feed (as carteiras, de 380 px, na faixa de baixo); no explorar, ao lado de tudo (300 px).
+  test('em 1440 px a lateral e a coluna de 1.040 px ficam juntas no centro, e a barra fica à direita', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -340,9 +338,6 @@ test.describe('casca do app', () => {
       bar: [324.5 + 1040 - 300, 300],
       h1: 348.5,
     });
-    await page.goto('/chat');
-    const chat = (await page.getByRole('group', { name: 'O chat, desligado' }).boundingBox())!;
-    expect(Math.abs(chat.x + chat.width / 2 - (324.5 + 1040 / 2))).toBeLessThanOrEqual(1);
   });
 
   // Mais largo, a lateral e a coluna de 1.040 px seguem juntas no centro, e as células de fora crescem por igual; os fios entre as carteiras
@@ -495,20 +490,14 @@ test.describe('casca do app', () => {
     await expect.poll(scrolled).toBeLessThan(end);
   });
 
-  // Em 360 px a barra de abas fica no pé, com os seis alvos (Arena, Explorar, Carteira, Chat, Mais e Conta) de 60 × 56 px dentro da largura.
-  test('em 360 px a barra de abas fica no pé, com os seis alvos de 60 × 56 px dentro da largura', async ({
+  // Em 360 px a barra de abas fica no pé, com os cinco alvos (Arena, Explorar, Carteira, Mais e Conta) de 72 × 56 px dentro da largura.
+  test('em 360 px a barra de abas fica no pé, com os cinco alvos de 72 × 56 px dentro da largura', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('/ranking');
     const nav = page.getByRole('navigation', { name: 'Principal' });
-    await expect(nav.getByRole('link')).toHaveText([
-      'Arena',
-      'Explorar',
-      'Carteira',
-      'Chat',
-      'Conta',
-    ]);
+    await expect(nav.getByRole('link')).toHaveText(['Arena', 'Explorar', 'Carteira', 'Conta']);
     const targets = [
       ...(await nav.getByRole('link').all()),
       nav.getByRole('button', { name: 'Mais', exact: true }),
@@ -516,7 +505,7 @@ test.describe('casca do app', () => {
     for (const target of targets) {
       const box = (await target.boundingBox())!;
       const name = await target.innerText();
-      expect(box.width, name).toBeGreaterThanOrEqual(59.95);
+      expect(box.width, name).toBeGreaterThanOrEqual(71.95);
       expect(box.height, name).toBeGreaterThanOrEqual(55.95);
       expect(box.x, name).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width, name).toBeLessThanOrEqual(360);

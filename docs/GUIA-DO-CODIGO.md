@@ -79,7 +79,6 @@ agendadores.
 | `/explorar`, `/acoes`, `/acoes/[ticker]`, `/noticias` | `(app)/(explorar)` | a API pública e as barras, de rota interna |
 | `/carteira` | `(app)/(carteira)` | `/api/v1/me/portfolio`, com o cookie da sessão; a comparação com a arena, da API pública e das barras, de rota interna |
 | `/conta`, `/admin` | `(app)/(conta)` | `/api/v1/me` e `/api/v1/admin/*` |
-| `/chat` | `(app)/(chat)` | nada: desligado até o aval do orientador |
 | `/entrar`, `/cadastro`, `/esqueci-senha`, `/redefinir-senha`, `/verificar-email` | `(auth)`, na casca do app | o Better Auth (`/api/auth/*`) |
 | `/health`, `/interno/revalidar`, `/logos/[arquivo]` | rotas de API do Next | — |
 
@@ -944,7 +943,8 @@ o último parágrafo). O que ainda não rodou, ou rodou só em parte:
 - **O e-mail e o login com o Google** não têm teste que os chame de verdade (nenhum teste chama serviço externo): em dev o e-mail cai numa
   pasta (`EMAIL_OUTBOX_DIR`), e na produção sai pela Azure Communication Services, com o domínio gerenciado, que aceita 5 e-mails por
   minuto e 10 por hora para todos ([CONTA.md](CONTA.md), seção 8); o Google precisa da configuração do mesmo documento.
-- **O chat** não existe: a tela `/chat` é só o desenho, desligado, e fica assim por decisão do Artur em 17/11/2026.
+- **O chat** não existe: ficou desligado por decisão do Artur em 17/11/2026 e saiu do escopo em 28/11/2026, com a aba e a tela desligada, antes da
+  release `v1.0.0`.
 
 ---
 

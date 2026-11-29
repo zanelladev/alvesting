@@ -37,7 +37,6 @@ flowchart TB
   rss["<b>Portais de notícia</b><br/>[sistemas externos]<br/>InfoMoney, Money Times,<br/>Seu Dinheiro, Agência Brasil (RSS)"]
   email["<b>E-mail</b><br/>[sistema externo]<br/>Azure Communication Services"]
   google["<b>Google</b><br/>[sistema externo, opcional]<br/>login social"]
-  aoai["<b>Azure OpenAI</b><br/>[sistema externo, planejado]<br/>o chat da etapa 13"]
 
   visitante -->|"lê a arena, o ranking e as decisões (HTTPS)"| alvesting
   conta -->|"cria a conta e lança as compras (HTTPS)"| alvesting
@@ -49,7 +48,6 @@ flowchart TB
   alvesting -->|"lê os feeds"| rss
   alvesting -->|"manda a verificação e a redefinição de senha"| email
   alvesting -.->|"login, só se configurado"| google
-  alvesting -.->|"chat, desligado"| aoai
 
   classDef pessoa fill:#14144c,stroke:#14144c,color:#ffffff
   classDef sistema fill:#4f58bf,stroke:#3a3f9d,color:#ffffff
@@ -58,7 +56,7 @@ flowchart TB
   class visitante,conta,admin pessoa
   class alvesting sistema
   class brapi,openrouter,cvm,bcb,rss,email externo
-  class google,aoai planejado
+  class google planejado
 ```
 
 | Caixa | Onde está no código |
@@ -69,7 +67,7 @@ flowchart TB
 | Portais de notícia | `apps/api/src/modules/news/domain/sources.ts` (a lista fixa de feeds), lidos por `apps/api/src/modules/news/application/rss-fetcher.ts` |
 | E-mail | `apps/api/src/modules/account/infrastructure/email/` (em dev e teste, um remetente falso que grava numa pasta) e `infra/modules/email.bicep` |
 | Google (opcional) | `apps/api/src/modules/account/infrastructure/auth.ts` (só com `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`) |
-| Azure OpenAI (planejado) | `infra/modules/openai.bicep` (só com `enableOpenAI`); o chat não existe: a tela `/chat` está desligada (`apps/web/src/app/(app)/(chat)/chat/page.tsx`) |
+| Azure OpenAI (opcional, desligado) | `infra/modules/openai.bicep` (só com `enableOpenAI`); era do chat da etapa 13, que saiu do escopo em 28/11/2026 |
 
 ---
 

@@ -121,7 +121,7 @@ compras, sem venda, nota de corretagem, imposto nem provento (`docs/PLANO.md`, s
 
 | O quê | Por que não está feito | Onde está descrito |
 |---|---|---|
-| **Chat consultivo** (etapa 13): conversa que conhece a carteira, a arena e as notícias, com streaming e limites | Só começa depois do aval do orientador, por estar perto da linha da CVM. A tela `/chat` existe **desligada**: nada se envia, e o `e2e/chat.spec.ts` prova que nenhum pedido sai da página | `docs/PLANO.md`, seções 11 e 16 (etapa 13) |
+| **Chat consultivo** (etapa 13): conversa que conhece a carteira, a arena e as notícias, com streaming e limites | **Fora do escopo** desde 28/11/2026, por decisão do Artur. Ficou desligado desde 17/11/2026 (perto da linha da CVM, ele só começaria com o aval do orientador), e a aba e a tela desligada saíram do site antes da release `v1.0.0` | `docs/PLANO.md`, seções 11 e 16 (etapa 13) |
 | **Deploy na Azure** e tudo o que só existe nela (Front Door real, alertas chegando, o CI no GitHub) | Falta o repositório público e a assinatura de estudante | `docs/DEPLOY.md`, seção "Como implantar" |
 | **PWA instalável** e notificações | Fora do MVP | `docs/PLANO.md`, seção 3 |
 | **Venda, nota de corretagem e proventos** na carteira | Fora do MVP de propósito: a carteira é acessório da arena | `docs/PLANO.md`, seção 3 |

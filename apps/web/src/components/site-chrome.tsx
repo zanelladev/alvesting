@@ -86,13 +86,7 @@ const COLUNAS = [
       ['Notícias', '/noticias'],
     ],
   ],
-  [
-    'Projeto',
-    [
-      ['Como funciona', '/como-funciona'],
-      ['Chat', '/chat'],
-    ],
-  ],
+  ['Projeto', [['Como funciona', '/como-funciona']]],
   [
     'Conta',
     [

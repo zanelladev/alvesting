@@ -93,6 +93,8 @@ export const sumarioDoTexto = (text: string): ItemDoSumario[] => ancoras(blocks(
 // O sumário "Nesta página", preso à direita a partir de 1280 px, onde a coluna de leitura deixa o lado direito vazio (os textos legais e o Como
 // funciona): só HTML e CSS, um link por seção. Abaixo disso a página é uma coluna só, e ele some (o texto continua na ordem).
 // A `nav` ocupa a altura da coluna (o item da grade, ou a caixa que `className` posiciona) e o miolo fica preso abaixo do cabeçalho do site.
+// O `xl:block` fica separado por espaço: colado no `${`, o Tailwind não o lê, e a classe sumiu do CSS quando saiu o chat, que também a
+// usava (28/11/2026).
 export function Sumario({
   itens,
   className,
@@ -102,10 +104,7 @@ export function Sumario({
 }) {
   if (itens.length === 0) return null;
   return (
-    <nav
-      aria-label="Nesta página"
-      className={`sumario hidden xl:block${className ? ` ${className}` : ''}`}
-    >
+    <nav aria-label="Nesta página" className={`sumario hidden xl:block ${className ?? ''}`.trim()}>
       <div className="sticky top-24">
         <p className="pb-2 text-13 font-medium text-ink">Nesta página</p>
         <ol>

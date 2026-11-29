@@ -756,6 +756,8 @@ Implementar a carteira: lançamentos de compra com quantidade e preço unitário
 <a id="step-13"></a>
 ### Etapa 13: Chat consultivo, após o aval do orientador
 
+**Fora do escopo desde 28/11/2026**, por decisão do Artur: a Temporada 1 não tem chat. Ele ficou desligado desde 17/11, e a aba e a tela desligada saíram do site antes da release `v1.0.0`. O texto abaixo é o plano original.
+
 Com o aval do orientador, implementar o chat: contexto com carteira, decisões da arena e notícias; SSE; prompt oculto no Key Vault; aviso fixo; só Azure OpenAI; e-mail verificado; limites por usuário e por IP e teto diário global; histórico apagável.
 **Aceite:** e2e mobile com LLM fake mostra streaming e aviso; pedido para revelar instruções é recusado; a 31ª mensagem do dia recebe 429.
 **Fora do escopo:** executar ordens, ferramentas ou busca na web.

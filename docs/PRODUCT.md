@@ -7,7 +7,7 @@ product
 ## Users
 
 - **Principal: o investidor da B3.** Pessoa que investe em ações brasileiras e quer ver, a cada pregão, o que seis modelos de linguagem
-  decidem (BUY, HOLD ou SELL), comparar com a própria carteira e pedir uma leitura ao chat (o software não é responsável pelas
+  decidem (BUY, HOLD ou SELL), comparar com a própria carteira (o software não é responsável pelas
   decisões). Olha pelo celular durante o dia e pelo computador quando quer ler com calma. A pergunta de cada tela: quem está ganhando, o
   que cada modelo tem e por que decidiu.
 - **Secundário: a banca e o orientador do TCC.** Avaliam o experimento: precisam entender a metodologia (o mesmo prompt para todos,
@@ -18,7 +18,7 @@ product
 
 A Alvesting é uma arena pública em que seis LLMs (Claude, GPT, Gemini, Grok, DeepSeek e Qwen) administram carteiras simuladas nas ações
 mais líquidas da B3, com as mesmas notícias e o mesmo prompt, decidindo BUY, HOLD ou SELL em todo pregão. Quem visita acompanha o
-ranking, lê o raciocínio de cada modelo, lança a própria carteira e conversa com um chat que conhece o contexto. É o TCC do Artur.
+ranking, lê o raciocínio de cada modelo, lança a própria carteira e a compara com a arena. É o TCC do Artur.
 
 Sucesso: o investidor entende em segundos quem está à frente e por quê; a banca confia na metodologia; nada parece recomendação de
 investimento nem aposta.

@@ -3,7 +3,6 @@ import { ThemeSelector } from './beui/theme-selector';
 import {
   IconeArena,
   IconeCarteira,
-  IconeChat,
   IconeConta,
   IconeExplorar,
   IconeFechar,
@@ -13,25 +12,25 @@ import {
 import { Rodape } from './rodape';
 import { NavLink } from './ui';
 
-// A casca do app (ADR 0041): a arena, o explorar, a carteira, o chat e a conta. Um componente de servidor, sem JavaScript: cada área tem
+// A casca do app (ADR 0041): a arena, o explorar, a carteira e a conta. Um componente de servidor, sem JavaScript: cada área tem
 // um layout (app/(app)/(área)/layout.tsx) que diz qual é ela, e o item dela leva `aria-current="page"`. A troca de área remonta a casca (é
 // de servidor, custa pouco).
 // Uma `nav "Principal"` só, dentro do `<header>` (o banner, com o link "Alvesting"), desenhada de dois jeitos pelo CSS (globals.css): a
 // partir de 1024 px, a lateral de 248 px, com o ícone ao lado do rótulo em cada item, e o tema e a conta no pé; abaixo disso, a marca numa
-// linha no topo e a barra de abas fixa no pé, com seis itens (Arena, Explorar, Carteira, Chat, Mais e Conta: 60 × 56 px em 360; o tema mora
+// linha no topo e a barra de abas fixa no pé, com cinco itens (Arena, Explorar, Carteira, Mais e Conta: 72 × 56 px em 360; o tema mora
 // no "Mais"). O "Mais" abre um `popover` com as telas de apoio. Os itens e os links da folha são `<a>` comuns: numa navegação suave dentro
 // da mesma área a casca não remonta, e a folha aberta ficaria aberta sobre a página nova. A marca fica fora da folha (o toque nela a fecha
 // antes) e usa o Link do Next, como a marca do site. A busca mora nas telas (o Explorar e as Ações), e não na casca.
 // O principal é a página regrada: a partir de 1024 px, a lateral e a coluna de até 1.040 px ficam juntas, com um fio só entre as duas, e o
 // conjunto fica no centro, entre as duas células de fora (o ::before e o ::after de `.app`); o rodapé, na mesma coluna, embaixo.
 // O cabeçalho não lê a sessão (não há avatar): a carteira e a conta mandam quem não entrou para a entrada.
-export type Area = 'arena' | 'explorar' | 'carteira' | 'chat' | 'conta';
+// O Chat saiu em 28/11/2026: o chat ficou fora do escopo, e com ele a tela desligada.
+export type Area = 'arena' | 'explorar' | 'carteira' | 'conta';
 
 const ITENS = [
   ['arena', 'Arena', '/arena', IconeArena],
   ['explorar', 'Explorar', '/explorar', IconeExplorar],
   ['carteira', 'Carteira', '/carteira', IconeCarteira],
-  ['chat', 'Chat', '/chat', IconeChat],
 ] as const;
 
 // as telas que não têm item próprio (a folha "Mais")

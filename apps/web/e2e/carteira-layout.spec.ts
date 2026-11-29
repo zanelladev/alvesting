@@ -173,7 +173,7 @@ async function open(
 }
 
 // A largura da carteira (ADR 0041): a partir de 1024 px a carteira tem dois painéis separados por fio, a coluna da carteira com 360 px e o
-// meio com o resto da coluna do app (o "Perguntar" embaixo dele); em 1440 px a tabela de posições (seis colunas) cabe inteira no meio, sem
+// meio com o resto da coluna do app; em 1440 px a tabela de posições (seis colunas) cabe inteira no meio, sem
 // rolar dentro da própria caixa.
 test.describe('carteira em 1440 px', () => {
   test.use({ baseURL: FRONT_DOOR_URL });
@@ -186,7 +186,7 @@ test.describe('carteira em 1440 px', () => {
     await open(page, { name: '1440', lots: LOTS }, { request, ip });
     const panes = await page.evaluate(() => ({
       left: document.getElementById('resumo')!.parentElement!.getBoundingClientRect().width,
-      right: document.getElementById('perguntar')!.parentElement!.getBoundingClientRect().width,
+      right: document.getElementById('posicoes')!.parentElement!.getBoundingClientRect().width,
       page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     }));
     // a coluna do app em 1440 px: 1.040 px, e a grade come o respiro dela
@@ -244,12 +244,12 @@ for (const screen of SCREENS) {
         expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
         expect(bodyWidth).toBeLessThanOrEqual(clientWidth);
 
-        // a barra de abas da casca do app (ADR 0041) fica na tela, com o link "Carteira", e cabe na largura: a marca e os cinco links (o sexto
+        // a barra de abas da casca do app (ADR 0041) fica na tela, com o link "Carteira", e cabe na largura: a marca e os quatro links (o quinto
         // alvo é o botão "Mais"), cada um com 44 px de altura. As contagens vêm antes das medidas: sem elas os laços passariam em vazio se o
         // cabeçalho sumisse (o endereço de cada link é conferido no layout.spec.ts)
         await abrirMenu(page);
         const bannerLinks = await page.getByRole('banner').getByRole('link').all();
-        expect(bannerLinks.length).toBeGreaterThanOrEqual(6);
+        expect(bannerLinks.length).toBeGreaterThanOrEqual(5);
         for (const link of bannerLinks) {
           const box = (await link.boundingBox())!;
           expect(box.x, await link.innerText()).toBeGreaterThanOrEqual(0);
@@ -258,7 +258,7 @@ for (const screen of SCREENS) {
         }
         await expect(
           page.getByRole('navigation', { name: 'Principal' }).getByRole('link'),
-        ).toHaveCount(5);
+        ).toHaveCount(4);
 
         // o Safari do iPhone dá zoom na página ao focar um campo de texto com fonte menor que 16 px, e o WebKit do Playwright não reproduz isso: a
         // medida é o que protege

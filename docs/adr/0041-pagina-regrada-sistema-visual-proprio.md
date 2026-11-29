@@ -127,3 +127,9 @@ arquivo, cor nem fonte.
 - **O merge com as telas.** Os nomes dos tokens e das classes ficaram (`canvas`, `ink`, `btn`, `pill`, `chip`, `segmentado`...), e os
   novos são poucos (`folha`, `escuro`, `escuro-fio`, `escuro-tinta`; `.linha`, `.coluna`, `.vao`): o que outra tarefa escreve com eles
   segue o tema novo sem mudar.
+
+## Nota de 28/11/2026: o chat saiu
+
+O Artur tirou o chat do escopo, antes da release `v1.0.0`. Saíram a área `(chat)`, com a tela desligada, o item Chat da lateral e da barra
+de abas (agora com cinco alvos, de 72 × 56 px em 360), o link do rodapé, o item da janela em miniatura da landing e o painel "Perguntar"
+da carteira. O resto desta decisão segue igual.

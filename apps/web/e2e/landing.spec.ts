@@ -360,7 +360,6 @@ test('o rodapé na faixa escura: as colunas de links, o aviso e o ©', async ({ 
     ['Ações', '/acoes'],
     ['Notícias', '/noticias'],
     ['Como funciona', '/como-funciona'],
-    ['Chat', '/chat'],
     ['Entrar', '/entrar'],
     ['Criar conta', '/cadastro'],
     ['Carteira', '/carteira'],

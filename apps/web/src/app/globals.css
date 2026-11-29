@@ -737,7 +737,7 @@
      no topo, os itens com o ícone ao lado do rótulo (40 px, raio 9; o atual no segundo plano com o fio, e o ícone na primária), e o tema e a
      conta no pé. A lateral e a coluna de até 1.040 px ficam juntas, com um fio só entre as duas, e o conjunto fica no centro, entre as duas
      células de fora (o ::before e o ::after de `.app`): uma grade de quatro trilhas com o vão de 1 px de folha, e os fios vão de cima a
-     baixo. Abaixo de 1024 px: a marca numa linha no topo e a barra de abas fixa no pé, de 56 px mais a área segura do iPhone, com seis itens
+     baixo. Abaixo de 1024 px: a marca numa linha no topo e a barra de abas fixa no pé, de 56 px mais a área segura do iPhone, com cinco itens
      (o ícone em cima e o rótulo embaixo; o atual na tinta, com o ícone na primária). É a mesma `nav`, desenhada de dois jeitos. */
   .app {
     @apply relative flex min-w-0 flex-1 flex-col;
@@ -2007,10 +2007,9 @@ html[data-tema-revelar]::view-transition-new(root) {
 }
 /* fim do bloco explorar (T2a) */
 
-/* conta (T2b, design premium): as peças das telas da conta (a carteira, a conta, o painel, o chat desligado, as telas de entrar e os textos
-   legais; docs/TELAS.md, seções 8, 9 e 10; ADR 0037): o aviso de página (o toast da beUI), a rosca da carteira (a beUI), o termo que tem
-   tooltip, o sumário "Nesta página" e os chips do chat. Cores só dos tokens; o movimento é de 150 ms, nomeia o que muda, e a regra global do
-   movimento reduzido o zera. */
+/* conta (T2b, design premium): as peças das telas da conta (a carteira, a conta, o painel, as telas de entrar e os textos legais;
+   docs/TELAS.md, seções 8, 9 e 10; ADR 0037): o aviso de página (o toast da beUI), a rosca da carteira (a beUI), o termo que tem tooltip e
+   o sumário "Nesta página". Cores só dos tokens; o movimento é de 150 ms, nomeia o que muda, e a regra global do movimento reduzido o zera. */
 @layer components {
   /* A pilha de avisos (components/beui/animated-toast-stack.tsx, components/avisos.tsx): fixa no pé da tela, sobre o conteúdo e abaixo do tooltip
      (a casca é z 30, o tooltip 90). No celular, acima da barra de abas e da área segura, na largura da tela menos 16 px de cada lado; a partir
@@ -2089,18 +2088,6 @@ html[data-tema-revelar]::view-transition-new(root) {
      hover, em 150 ms. */
   .sumario a {
     @apply flex min-h-11 items-center py-1 text-13 text-muted transition-[color] duration-150 ease-out-quart hover:text-ink;
-  }
-
-  /* O chat desligado (components/chat/chat-desligado.tsx): o fundo das abas e das sugestões anda em 150 ms como o de toda pílula, e enquanto
-     estão desativadas elas não acendem no hover nem encolhem (o controle que não responde não finge que responde). */
-  .chat-desligado :is(.pill, .chip):disabled {
-    @apply active:scale-100;
-  }
-  .chat-desligado .pill:disabled:hover::before {
-    @apply bg-canvas;
-  }
-  .chat-desligado .chip:disabled:hover::before {
-    @apply bg-surface-strong;
   }
 }
 /* fim do bloco conta (T2b) */

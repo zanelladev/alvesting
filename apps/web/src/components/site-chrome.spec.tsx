@@ -87,27 +87,26 @@ describe('AppShell', () => {
   const sheet = nav.slice(nav.indexOf('<div id="mais"'));
   const items = nav.slice(0, nav.indexOf('<div id="mais"'));
 
-  it('o banner tem a marca, e a navegação os itens na ordem: Arena, Explorar, Carteira, Chat, Mais e Conta', () => {
+  it('o banner tem a marca, e a navegação os itens na ordem: Arena, Explorar, Carteira, Mais e Conta', () => {
     expect(linksOf(header)[0]).toEqual(['Alvesting', '/']);
     expect(linksOf(items)).toEqual([
       ['Arena', '/arena'],
       ['Explorar', '/explorar'],
       ['Carteira', '/carteira'],
-      ['Chat', '/chat'],
       ['Conta', '/conta'],
     ]);
     // a Arena é o primeiro item (a busca mora nas telas, e não na casca: desde 18/11/2026 o "Buscar" saiu do topo da lateral), e o "Mais"
-    // é um botão que abre a folha, depois do Chat
+    // é um botão que abre a folha, depois da Carteira
     expect(items).toMatch(/^<ul class="app-itens"><li><a href="\/arena"/);
     expect(items).toMatch(
-      /Chat<\/a><\/li><li><button type="button" popoverTarget="mais" class="app-item app-mais">.*Mais<\/button><\/li><li class="app-tema">/s,
+      /Carteira<\/a><\/li><li><button type="button" popoverTarget="mais" class="app-item app-mais">.*Mais<\/button><\/li><li class="app-tema">/s,
     );
   });
 
   it('só o item da área leva aria-current="page", e cada área marca o seu', () => {
     expect(nav.match(/aria-current="page"/g)).toHaveLength(1);
     expect(nav).toContain('<a href="/carteira" aria-current="page" class="app-item">');
-    for (const area of ['arena', 'explorar', 'carteira', 'chat', 'conta'] as const) {
+    for (const area of ['arena', 'explorar', 'carteira', 'conta'] as const) {
       const html = renderToStaticMarkup(<AppShell area={area}>x</AppShell>);
       expect(html).toContain(`<a href="/${area}" aria-current="page" class="app-item">`);
       expect(html.match(/aria-current="page"/g)).toHaveLength(1);
@@ -133,7 +132,7 @@ describe('AppShell', () => {
   // os itens e os links da folha são <a> comuns, como os do site: a folha aberta não fica aberta sobre a página nova (a marca, fora da folha,
   // é o Link do Next)
   it('os itens da barra e os links da folha são <a> comuns, sem o Link do Next', () => {
-    for (const href of ['/arena', '/explorar', '/carteira', '/chat', '/conta']) {
+    for (const href of ['/arena', '/explorar', '/carteira', '/conta']) {
       expect(items).toMatch(
         new RegExp(`<a href="${href}"( aria-current="page")? class="app-item">`),
       );

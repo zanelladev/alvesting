@@ -9,7 +9,6 @@ import {
   IconeBriefing,
   IconeCadeado,
   IconeCarteira,
-  IconeChat,
   IconeExplorar,
   Marca,
 } from './icones';
@@ -198,10 +197,6 @@ export function JanelaArena({
             <span className="janela-item">
               <IconeCarteira size={15} />
               Carteira
-            </span>
-            <span className="janela-item">
-              <IconeChat size={15} />
-              Chat
             </span>
           </div>
           <div className="janela-conteudo">

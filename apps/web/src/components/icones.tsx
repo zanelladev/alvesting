@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 
-// Os ícones da casca (ADR 0041): SVG em linha, desenhados à mão, formas genéricas (colunas, bússola, carteira, balão, três pontos, lupa,
-// pessoa), sem biblioteca. 20 px (`size` muda: o chat os usa em 16 e 18), traço de 1,5 na cor do texto (o tema pinta). Decorativos: o nome
-// vem sempre ao lado, em texto. O chat (components/chat/chat-desligado.tsx) desenha os dele com o mesmo `Icone`.
+// Os ícones da casca (ADR 0041): SVG em linha, desenhados à mão, formas genéricas (colunas, bússola, carteira, três pontos, lupa, pessoa),
+// sem biblioteca. 20 px (`size` muda), traço de 1,5 na cor do texto (o tema pinta). Decorativos: o nome vem sempre ao lado, em texto.
 type Tamanho = { size?: number };
 export const Icone = ({ size = 20, children }: Tamanho & { children: ReactNode }) => (
   <svg
@@ -37,11 +36,6 @@ export const IconeCarteira = (p: Tamanho) => (
   <Icone {...p}>
     <path d="M3.5 6.5v8a2 2 0 0 0 2 2h10v-10h-10a2 2 0 0 1-2-2 2 2 0 0 1 2-2h8.5v2" />
     <circle cx="12.75" cy="11.5" r=".75" fill="currentColor" stroke="none" />
-  </Icone>
-);
-export const IconeChat = (p: Tamanho) => (
-  <Icone {...p}>
-    <path d="M4 4.5h12a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H9l-3.5 2.75V14H4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z" />
   </Icone>
 );
 export const IconeMais = (p: Tamanho) => (
