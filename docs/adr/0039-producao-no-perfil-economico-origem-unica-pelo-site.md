@@ -116,3 +116,15 @@ Por decisão do Artur, a espera do worker passou para 60 s (`cooldownPeriod`). A
 de fora: o InfoMoney mostra só os 10 itens mais recentes, e em 19 das 145 horas de 17 a 23/11/2026 ele publicou mais de 10 (até 18), que uma
 busca por hora perderia. O orçamento (`budget-alvesting`) passou de 100 para 540 na moeda da assinatura, o real: com 100, o aviso de 100% chegava
 com uns 19% do crédito gasto. A produção mudou antes do Bicep, pela API do Container Apps (o `template.scale` do worker) e do Cost Management.
+
+## Nota de 28/11/2026: o custo depois do corte
+
+Com a espera do worker em 60 s desde 23/11/2026, a assinatura gastou de R$ 8,28 a R$ 8,30 por dia de 24 a 27/11/2026, contra uns R$ 11 antes
+(o custo real por dia, no Cost Management). Até 27/11 foram R$ 136,02 dos uns R$ 540 do crédito (US$ 100); é estimativa, porque a Azure só
+fecha o saldo do crédito na fatura. Nesse ritmo, os uns R$ 404 que sobram duram uns 49 dias: o crédito acaba por volta de 15/01/2027, duas
+semanas depois do último pregão da Temporada 1 (30/12/2026), e com ele a assinatura é desativada e o site sai do ar. A previsão de abril, na
+nota de 15/11/2026, contava com o worker dentro da cota grátis do mês, que acabou (a nota de 23/11/2026).
+
+Se as notas do TCC saírem depois de 15/01, desligar o site sempre ligado depois do Demo Day (`alwaysOn = false`) tira uns R$ 2,90 por dia (os
+R$ 10 por semana de cada app, na nota de 23/11/2026) e leva o crédito até o fim de janeiro de 2027, com a partida a frio de volta. É decisão do
+Artur.
