@@ -13,7 +13,12 @@ import './globals.css';
 // `formatDetection` desligado: o Safari do iPhone transforma uma corrida de dígitos em link de telefone, e os SHA-256 do ciclo e do
 // Como funciona (64 hexadecimais, quase sempre com trechos só de dígitos) viriam com link e cor que não são nossos. O ícone é o
 // src/app/icon.svg (o Next o liga sozinho); sem ele todo navegador pede /favicon.ico e leva a página 404 inteira.
+// A imagem da prévia dos links é o src/app/opengraph-image.png (a primeira tela da landing, 1200 × 630, com o texto alternativo no
+// .alt.txt ao lado), que o Next liga sozinho ao `og:image` e ao `twitter:image` de toda página. O endereço dela tem de ser absoluto, e o
+// Next o monta sobre o `metadataBase`: o PUBLIC_URL que o Bicep põe no ca-web (docs/INFRA.md, 2.7), lido quando o servidor sobe (toda
+// página é dinâmica). Sem ele (o `pnpm dev`, os testes), o Next usa o localhost, que fora da máquina de quem desenvolve não abre.
 export const metadata: Metadata = {
+  metadataBase: process.env.PUBLIC_URL ? new URL(process.env.PUBLIC_URL) : undefined,
   title: { default: 'Alvesting', template: '%s · Alvesting' },
   description: 'Arena pública de LLMs operando ações da B3 com dinheiro fictício.',
   formatDetection: { telephone: false, address: false, email: false },
